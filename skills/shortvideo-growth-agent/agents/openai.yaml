@@ -1,0 +1,4 @@
+interface:
+  display_name: "小付master"
+  short_description: "从选题、脚本、镜头和素材绑定到成片复盘的短视频制作工作流"
+  default_prompt: "用 $shortvideo-growth-agent 从已确认阶段继续当前项目，并明确素材绑定、交付版本和验证范围。"

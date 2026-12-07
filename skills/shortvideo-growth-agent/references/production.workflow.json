@@ -1,0 +1,358 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "小付master短视频制作与学习流程"
+  },
+  "lanes": [
+    {
+      "id": "scope",
+      "label": "范围"
+    },
+    {
+      "id": "research",
+      "label": "研究"
+    },
+    {
+      "id": "production",
+      "label": "制作"
+    },
+    {
+      "id": "review",
+      "label": "验收与学习"
+    },
+    {
+      "id": "reference",
+      "label": "参考收录"
+    },
+    {
+      "id": "knowledge",
+      "label": "知识投喂"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intake",
+      "label": "入口",
+      "lane": "scope",
+      "col": 0,
+      "type": "backend"
+    },
+    {
+      "id": "project_scope",
+      "label": "业务范围与知识库",
+      "lane": "scope",
+      "col": 1,
+      "type": "backend"
+    },
+    {
+      "id": "creator_research",
+      "label": "可选的外部公开研究",
+      "lane": "research",
+      "col": 2,
+      "type": "backend"
+    },
+    {
+      "id": "research_report",
+      "label": "研究报告（可独立结束）",
+      "lane": "research",
+      "col": 3,
+      "type": "backend"
+    },
+    {
+      "id": "topic_options",
+      "label": "候选选题与用户选择",
+      "lane": "production",
+      "col": 3,
+      "type": "backend"
+    },
+    {
+      "id": "direct_script",
+      "label": "已有脚本与参考对齐",
+      "lane": "production",
+      "col": 2,
+      "type": "backend"
+    },
+    {
+      "id": "script_draft",
+      "label": "脚本审核",
+      "lane": "production",
+      "col": 4,
+      "type": "backend"
+    },
+    {
+      "id": "asset_prompt",
+      "label": "分镜、资产与提示词",
+      "lane": "production",
+      "col": 5,
+      "type": "backend"
+    },
+    {
+      "id": "asset_review",
+      "label": "资产提示词审核",
+      "lane": "production",
+      "col": 6,
+      "type": "backend"
+    },
+    {
+      "id": "segment_prompt",
+      "label": "Seedance分段提示词",
+      "lane": "production",
+      "col": 7,
+      "type": "backend"
+    },
+    {
+      "id": "prompt_review",
+      "label": "视频提示词审核",
+      "lane": "production",
+      "col": 8,
+      "type": "backend"
+    },
+    {
+      "id": "production_package",
+      "label": "已采纳制作包",
+      "lane": "production",
+      "col": 9,
+      "type": "backend"
+    },
+    {
+      "id": "video_qa",
+      "label": "实际成片验收",
+      "lane": "review",
+      "col": 10,
+      "type": "backend"
+    },
+    {
+      "id": "learning_proposal",
+      "label": "有证据的学习提案",
+      "lane": "review",
+      "col": 11,
+      "type": "backend"
+    },
+    {
+      "id": "wiki_write",
+      "label": "获授权的知识库写入",
+      "lane": "review",
+      "col": 12,
+      "type": "backend"
+    },
+    {
+      "id": "reference_intake",
+      "label": "独立参考片收录入口",
+      "lane": "reference",
+      "col": 1,
+      "type": "backend"
+    },
+    {
+      "id": "reference_analysis",
+      "label": "原片保存与客观分析",
+      "lane": "reference",
+      "col": 2,
+      "type": "backend"
+    },
+    {
+      "id": "reference_archived",
+      "label": "参考资源已归档",
+      "lane": "reference",
+      "col": 3,
+      "type": "backend"
+    },
+    {
+      "id": "knowledge_intake",
+      "label": "独立知识材料入口",
+      "lane": "knowledge",
+      "col": 1,
+      "type": "backend"
+    },
+    {
+      "id": "knowledge_review",
+      "label": "材料分析",
+      "lane": "knowledge",
+      "col": 2,
+      "type": "backend"
+    },
+    {
+      "id": "knowledge_proposal",
+      "label": "待确认的改进提案",
+      "lane": "knowledge",
+      "col": 3,
+      "type": "backend"
+    }
+  ],
+  "edges": [
+    {
+      "id": "intake-project_scope",
+      "from": "intake",
+      "to": "project_scope",
+      "label": "制作或业务研究"
+    },
+    {
+      "id": "project_scope-creator_research",
+      "from": "project_scope",
+      "to": "creator_research",
+      "label": "用户要求外部研究"
+    },
+    {
+      "id": "creator_research-research_report",
+      "from": "creator_research",
+      "to": "research_report",
+      "label": "保留来源与缺失字段"
+    },
+    {
+      "id": "research_report-topic_options",
+      "from": "research_report",
+      "to": "topic_options",
+      "label": "用户要求制作选题；仅研究时结束"
+    },
+    {
+      "id": "project_scope-topic_options",
+      "from": "project_scope",
+      "to": "topic_options",
+      "label": "普通选题，可用已有业务材料"
+    },
+    {
+      "id": "project_scope-direct_script",
+      "from": "project_scope",
+      "to": "direct_script",
+      "label": "已提供脚本与参考，跳过五选题"
+    },
+    {
+      "id": "direct_script-script_draft",
+      "from": "direct_script",
+      "to": "script_draft",
+      "label": "只进行一次脚本与参考对齐审批"
+    },
+    {
+      "id": "topic_options-script_draft",
+      "from": "topic_options",
+      "to": "script_draft",
+      "label": "用户已选定选题"
+    },
+    {
+      "id": "script_draft-asset_prompt",
+      "from": "script_draft",
+      "to": "asset_prompt",
+      "label": "用户确认脚本"
+    },
+    {
+      "id": "asset_prompt-asset_review",
+      "from": "asset_prompt",
+      "to": "asset_review",
+      "label": "存在新资产提示词"
+    },
+    {
+      "id": "asset_prompt-segment_prompt",
+      "from": "asset_prompt",
+      "to": "segment_prompt",
+      "label": "无需新资产提示词；已有资产权威明确"
+    },
+    {
+      "id": "asset_review-asset_prompt",
+      "from": "asset_review",
+      "to": "asset_prompt",
+      "label": "修改或拒绝，仅重做受影响项"
+    },
+    {
+      "id": "asset_review-segment_prompt",
+      "from": "asset_review",
+      "to": "segment_prompt",
+      "label": "资产提示词已确认"
+    },
+    {
+      "id": "segment_prompt-prompt_review",
+      "from": "segment_prompt",
+      "to": "prompt_review",
+      "label": "分段不超过30秒，结构校验"
+    },
+    {
+      "id": "prompt_review-segment_prompt",
+      "from": "prompt_review",
+      "to": "segment_prompt",
+      "label": "修改或拒绝，仅修订受影响段"
+    },
+    {
+      "id": "prompt_review-production_package",
+      "from": "prompt_review",
+      "to": "production_package",
+      "label": "当前提示词已采纳，无第三次笼统审批"
+    },
+    {
+      "id": "prompt_review-video_qa",
+      "from": "prompt_review",
+      "to": "video_qa",
+      "label": "当前提示词已采纳且实际成片已提供"
+    },
+    {
+      "id": "production_package-video_qa",
+      "from": "production_package",
+      "to": "video_qa",
+      "label": "实际成片已提供"
+    },
+    {
+      "id": "production_package-learning_proposal",
+      "from": "production_package",
+      "to": "learning_proposal",
+      "label": "仅确认偏好，不推定生成效果"
+    },
+    {
+      "id": "video_qa-segment_prompt",
+      "from": "video_qa",
+      "to": "segment_prompt",
+      "label": "需修订时只改失败变量"
+    },
+    {
+      "id": "video_qa-learning_proposal",
+      "from": "video_qa",
+      "to": "learning_proposal",
+      "label": "效果判断有实际成片证据"
+    },
+    {
+      "id": "learning_proposal-wiki_write",
+      "from": "learning_proposal",
+      "to": "wiki_write",
+      "label": "明确批准入库或精确收录口令；目标与证据齐全"
+    },
+    {
+      "id": "intake-reference_intake",
+      "from": "intake",
+      "to": "reference_intake",
+      "label": "用户明确要求拆解并收录"
+    },
+    {
+      "id": "reference_intake-reference_analysis",
+      "from": "reference_intake",
+      "to": "reference_analysis",
+      "label": "原片可正常保存"
+    },
+    {
+      "id": "reference_analysis-reference_archived",
+      "from": "reference_analysis",
+      "to": "reference_archived",
+      "label": "哈希与证据通过；不自动激活推测方法"
+    },
+    {
+      "id": "intake-knowledge_intake",
+      "from": "intake",
+      "to": "knowledge_intake",
+      "label": "提交用于提升能力的材料"
+    },
+    {
+      "id": "knowledge_intake-knowledge_review",
+      "from": "knowledge_intake",
+      "to": "knowledge_review",
+      "label": "只分析，不默认制作"
+    },
+    {
+      "id": "knowledge_review-knowledge_proposal",
+      "from": "knowledge_review",
+      "to": "knowledge_proposal",
+      "label": "改进建议待确认"
+    },
+    {
+      "id": "knowledge_proposal-wiki_write",
+      "from": "knowledge_proposal",
+      "to": "wiki_write",
+      "label": "另行明确授权且符合知识库治理"
+    }
+  ]
+}

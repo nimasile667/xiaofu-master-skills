@@ -1,0 +1,2 @@
+# Preserve distribution bytes and SHA-256 checks on Windows and macOS.
+* -text
