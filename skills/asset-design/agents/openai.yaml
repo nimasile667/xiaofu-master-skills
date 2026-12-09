@@ -1,0 +1,4 @@
+interface:
+  display_name: "资产设定"
+  short_description: "用单张或多张角色、宠物参考图制作白底四视图，也可单独输出中文提示词"
+  default_prompt: "用 $asset-design 根据这张参考图写一份可直接生图的中文四视图提示词。"

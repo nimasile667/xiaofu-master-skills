@@ -32,6 +32,14 @@ python3 -B -X utf8 scripts/check.py && python3 -B -X utf8 scripts/install.py
 
 检查三段时间是否衔接到 12 秒、书和书签的动作是否连续，以及是否标明交付阶段。也可以直接使用 [示例简报](examples/brief.md)。
 
+上传一张角色或宠物参考图后，可以直接说：
+
+```text
+用 $asset-design 把这张图做成白底四视图。
+```
+
+有图像生成工具的宿主可以直接出图。只需要文字时，可说“用 $asset-design 根据这张图写四视图提示词”。[资产设定说明](skills/asset-design/SKILL.md)
+
 ## 核验与许可
 
 需要检查主 Skill 自己能找到哪些直接扩展时，运行 `python3 -B skills/shortvideo-growth-agent/scripts/validate_installation.py --extensions`。这个命令检查主入口的路由和可见的包内子入口。整套项目的递归依赖、未分发项和宿主能力另见 [依赖清单](DEPENDENCIES.md)。

@@ -2,7 +2,7 @@
 
 基础文字工作流需要一个能读取 Skill 的 Codex 宿主和随包的 `shortvideo-growth-agent`。安装器与离线检查使用 Python 3.10 或更高版本的标准库。首次运行可直接用 README 的文字示例。
 
-逐项清单列出 171 个技能、子模块和有名的外部适配入口。每项包含用途、调用关系、来源和版本证据、许可、安装方式、原入口及本包位置。当前有 73 个入口随包，含主入口。所有扩展按任务选择。[机器可读清单](dependency-manifest.json) · [第三方分发说明](THIRD_PARTY.md)
+逐项清单列出 171 个技能、子模块和有名的外部适配入口。每项包含用途、调用关系、来源和版本证据、许可、安装方式、原入口及本包位置。当前有 74 个入口随包，含主入口。所有扩展按任务选择。[机器可读清单](dependency-manifest.json) · [第三方分发说明](THIRD_PARTY.md)
 
 ## 选择路线
 
@@ -11,6 +11,7 @@
 | 文字简报、脚本、素材绑定、反馈与复盘 | 主 Skill 与包内 references | 使用文字宿主即可执行 |
 | 参考片测量和解释 | video-shots、precise-video-description、video-description-oversight、storyboard-shot-breakdown、reference-media-analysis | 自动测量依赖 Node 18+、FFmpeg、ffprobe；其他方法可根据实际观看范围给出时间码 |
 | 角色、故事、分镜、短剧 | 漫剧和编导目录列出的 34 个入口，或 director-desk 等单项专家 | 每种交付只取匹配分支；scene-construction 需要 creative-writing-craft 的场景资料 |
+| 单图制作角色或宠物四视图 | [资产设定](skills/asset-design/SKILL.md) | 一张能辨认主体的参考图即可。出图时使用宿主图像生成工具，只写提示词时使用文字宿主。 |
 | 角色图或视频提示 | visual-skills-image、visual-skills-video 以及 O-Side 所需子项 | 视频 2.5 专用 lint 使用 seedance-25/scripts/lint_prompt.py；没有适配器时标注未执行 |
 | 平台内容研究 | creator-buddy 与选中平台查询子项 | 受限查询需要相应已授权后端；已有公开来源可直接阅读 |
 | 可选 B-roll 和渲染 | Creator Buddy 的视频入口可转交 HyperFrames 或其它宿主适配器 | 选中实际制作分支时才准备工具、素材与服务 |

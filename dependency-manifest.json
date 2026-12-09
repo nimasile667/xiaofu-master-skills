@@ -207,16 +207,18 @@
     },
     {
       "name": "asset-design",
-      "purpose": "游戏角色与道具资产设定及多视图提示",
+      "purpose": "依据单张或多张角色、宠物参考图制作白底四视图或中文生图提示词",
       "classification": "direct-optional",
       "required_for_public_core": false,
-      "entry_locator": "registry/asset-design/SKILL.md",
-      "public_entry_paths": [],
-      "source": null,
+      "entry_locator": "skills/asset-design/SKILL.md",
+      "public_entry_paths": [
+        "skills/asset-design/SKILL.md"
+      ],
+      "source": "本仓库 skills/asset-design",
       "source_revision": null,
       "version_declared_in_local_entry": null,
       "license_evidence": null,
-      "installation": "由持权方提供合法副本或宿主提供同名适配；没有已确认的公开安装渠道时跳过。",
+      "installation": "使用本仓库的 scripts/install.py；安装后调用 $asset-design。",
       "installed_in_inspected_registries": true,
       "referenced_by": [
         {
@@ -228,7 +230,7 @@
           ]
         }
       ],
-      "delivery": "external-only",
+      "delivery": "bundled-entry",
       "direct_branch_requirement": null,
       "registry_namespaces": [
         "codex-user",
